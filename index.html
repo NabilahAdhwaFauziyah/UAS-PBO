@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZAF CELL — Service Handphone (Professional & Fast)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        zafOrange: '#FF6B00',
+                        zafDark: '#090A0E',
+                        zafLight: '#F4F6F9',
+                    }
+                }
+            }
+        };
+    </script>
+    
+    <style>
+        :root {
+            --bg: #090A0E;
+            --surface: #0E1016;
+            --shadow-light: rgba(255, 255, 255, 0.055);
+            --shadow-dark: rgba(0, 0, 0, 0.78);
+            --ink: #F4F6F9;
+            --muted: #9AA3B2;
+            --accent: #FF6B00;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Sci-Fi HUD Grid + Ambient Orange Glow Background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-image:
+            radial-gradient(circle at 18% 12%, rgba(255, 107, 0, 0.16), transparent 42%),
+            radial-gradient(circle at 84% 24%, rgba(255, 140, 42, 0.09), transparent 38%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        }
+        
+        /* Subtle Sci-Fi Scanline Overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 3px,
+            rgba(255, 107, 0, 0.018) 4px
+            );
+        }
+        
+        /* Sci-Fi Neumorphic Surfaces */
+        .neu-card {
+            background: linear-gradient(145deg, #11141C, #0B0D12);
+            border-radius: 24px;
+            box-shadow:
+            12px 12px 26px var(--shadow-dark),
+            -8px -8px 20px var(--shadow-light),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 107, 0, 0.22);
+        }
+        
+        .neu-card-sm {
+            background: linear-gradient(145deg, #12151E, #0C0E14);
+            border-radius: 18px;
+            box-shadow:
+            7px 7px 16px var(--shadow-dark),
+            -5px -5px 14px var(--shadow-light),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 107, 0, 0.24);
+        }
+        
+        .neu-inset {
+            background: #07080C;
+            border-radius: 16px;
+            box-shadow:
+            inset 6px 6px 14px rgba(0, 0, 0, 0.85),
+            inset -4px -4px 10px rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .neu-btn {
+            background: linear-gradient(145deg, #141822, #0C0E14);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow:
+            6px 6px 14px var(--shadow-dark),
+            -4px -4px 11px var(--shadow-light);
+            transition: all 0.18s ease;
+        }
+        
+        .neu-btn:hover {
+            transform: translateY(-1px);
+            border-color: rgba(255, 107, 0, 0.45);
+        }
+        
+        .neu-btn:active,
+        .neu-btn.active {
+            background: #080A0E;
+            border-color: rgba(255, 107, 0, 0.75);
+            box-shadow:
+            inset 4px 4px 10px rgba(0, 0, 0, 0.85),
+            0 0 14px rgba(255, 107, 0, 0.28);
+            transform: translateY(0);
+        }
+        
+        .neu-orange-btn {
+            background: linear-gradient(135deg, #FF8524 0%, #FF6B00 55%, #D95300 100%);
+            color: #FFFFFF;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 210, 170, 0.35);
+            box-shadow:
+            0 0 20px rgba(255, 107, 0, 0.38),
+            6px 6px 16px rgba(0, 0, 0, 0.65);
+            transition: all 0.18s ease;
+        }
+        
+        .neu-orange-btn:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+            box-shadow:
+            0 0 26px rgba(255, 107, 0, 0.55),
+            6px 6px 18px rgba(0, 0, 0, 0.75);
+        }
+        
+        .neu-orange-btn:active {
+            transform: translateY(1px);
+            box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.35);
+        }
+        
+        .neu-dark-panel {
+            background: linear-gradient(145deg, rgba(16, 19, 28, 0.96), rgba(8, 10, 15, 0.98));
+            color: #FFFFFF;
+            border-radius: 26px;
+            box-shadow:
+            16px 16px 36px rgba(0, 0, 0, 0.85),
+            -8px -8px 22px rgba(255, 255, 255, 0.04),
+            0 0 0 1px rgba(255, 107, 0, 0.32);
+        }
+        
+        .neu-input {
+            width: 100%;
+            background: #07080C;
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            color: #F4F6F9;
+            outline: none;
+            box-shadow:
+            inset 5px 5px 12px rgba(0, 0, 0, 0.85),
+            inset -3px -3px 8px rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        
+        .neu-input:focus {
+            border-color: #FF6B00;
+            box-shadow:
+            inset 5px 5px 12px rgba(0, 0, 0, 0.85),
+            0 0 0 2px rgba(255, 107, 0, 0.25);
+        }
+        
+        .tab-panel {
+            display: none;
+            animation: fadeSlide 0.25s ease;
+        }
+        
+        .tab-panel.active {
+            display: block;
+        }
+        
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .table-wrap::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-wrap::-webkit-scrollbar-thumb {
+            background: rgba(255, 107, 0, 0.45);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#FF6B00] selection:text-white">
+    <!-- Toast / Message Box (no alert/confirm) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+    
+    <!-- Top Header & Navigation -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#090A0E]/85 border-b border-[#FF6B00]/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <!-- Brand / Embedded Logo Block -->
+            <div class="flex items-center gap-3.5">
+                <div class="neu-card-sm px-2.5 py-1.5 flex items-center gap-2.5 select-none">
+                    <img
+                    src="image_19e857.webp"
+                    alt="Logo ZAF CELL Shield & Service Handphone"
+                    class="h-10 sm:h-11 w-auto rounded-lg object-contain bg-white/95 px-1.5 py-0.5 shadow-[0_0_14px_rgba(255,107,0,0.35)]"
+                    onerror="this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden');"
+                    />
+                    <div id="headerLogoFallback" class="hidden flex items-center gap-1.5 px-1">
+                        <span class="text-xs font-extrabold tracking-widest text-white">ZAF</span>
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#121214] border border-[#FF6B00] text-[#FF6B00] font-black text-sm">Z</span>
+                        <span class="text-xs font-extrabold tracking-widest text-[#FF6B00]">CELL</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-lg sm:text-xl font-black tracking-tight text-white leading-none">
+                        ZAF <span class="text-[#FF6B00]">CELL</span>
+                    </div>
+                    <div class="text-[11px] sm:text-xs font-semibold text-[#FF8524] tracking-wide mt-0.5">
+                        SERVICE HANDPHONE • <span class="text-[#9AA3B2] font-medium">HUD Mitra Tunggal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto justify-between sm:justify-end" aria-label="Navigasi Utama">
+                <button data-tab="home" class="nav-tab neu-btn active px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-white flex-1 sm:flex-initial text-center">
+                    Beranda
+                </button>
+                <button data-tab="queue" class="nav-tab neu-btn px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-white flex-1 sm:flex-initial text-center">
+                    Dashboard Antrean
+                </button>
+                <button id="navLoginBtn" data-tab="login" class="nav-tab neu-btn px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-[#FF6B00] flex-1 sm:flex-initial text-center">
+                    Login Admin
+                </button>
+                <button id="navAdminBtn" data-tab="admin" class="nav-tab neu-btn hidden px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-[#FF6B00] flex-1 sm:flex-initial text-center">
+                    Kelola Jadwal
+                </button>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+        <!-- ==================== TAB 1: BERANDA (PUBLIK) ==================== -->
+        <section id="tab-home" class="tab-panel active space-y-10">
+            <!-- Sci-Fi Hero Banner with Prominent Logo Showcase -->
+            <div class="neu-dark-panel p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#FF6B00]/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute left-1/3 -bottom-24 w-72 h-72 rounded-full bg-[#FF6B00]/10 blur-3xl pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <!-- Left Main Identity + Embedded Logo Card -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF6B00]/12 border border-[#FF6B00]/45 text-xs font-semibold text-[#FF8524]">
+                            <span class="w-2 h-2 rounded-full bg-[#FF6B00] shadow-[0_0_8px_#FF6B00] animate-pulse"></span>
+                            SCI-FI HUD • KHUSUS ZAF CELL (BUKAN MULTI-MITRA)
+                        </div>
+                        
+                        <div class="neu-inset p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+                            <img
+                            src="image_19e857.webp"
+                            alt="Logo Resmi ZAF CELL"
+                            class="h-20 sm:h-24 w-auto rounded-xl object-contain bg-white/95 px-3 py-1.5 shadow-[0_0_24px_rgba(255,107,0,0.4)] shrink-0"
+                            onerror="this.classList.add('hidden'); document.getElementById('heroLogoFallback').classList.remove('hidden');"
+                            />
+                            <div id="heroLogoFallback" class="hidden text-2xl font-black tracking-wider text-white">
+                                ZAF <span class="text-[#FF6B00]">CELL</span>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <div class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF6B00]">
+                                    Identitas Terverifikasi
+                                </div>
+                                <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">
+                                    ZAF CELL — Shield &amp; Precision Repair
+                                </div>
+                                <div class="text-xs text-[#9AA3B2] mt-0.5">
+                                    Layanan hardware &amp; software terpadu dengan pelacakan antrean real-time.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-none">
+                                ZAF <span class="text-[#FF6B00] drop-shadow-[0_0_16px_rgba(255,107,0,0.45)]">CELL</span>
+                            </h1>
+                            <p class="mt-3 text-base sm:text-xl font-bold tracking-wide text-zinc-200">
+                                SERVICE HANDPHONE <span class="text-[#FF8524] font-semibold">(Professional &amp; Fast)</span>
+                            </p>
+                        </div>
+                        
+                        <p class="text-sm sm:text-base text-[#9AA3B2] max-w-2xl leading-relaxed">
+                            Penanganan servis HP yang jujur, rapi, dan mudah dipahami untuk semua kalangan. Dilengkapi
+                            pelacakan antrean berbasis nama (privasi terjaga) serta pencatatan jadwal internal &amp; perpanjangan
+                            deadline transparan saat sparepart dalam pengiriman.
+                        </p>
+                        
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a
+                            href="https://wa.me/6281330007300?text=Halo%20ZAF%20CELL%2C%20saya%20ingin%20konsultasi%20servis%20HP."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="neu-orange-btn px-5 py-3 text-sm font-bold inline-flex items-center gap-2"
+                            >
+                            <span>WhatsApp +6281330007300</span>
+                        </a>
+                        <button
+                        type="button"
+                        onclick="switchTab('queue')"
+                        class="neu-btn px-5 py-3 text-sm font-bold text-white transition"
+                        >
+                        Buka Dashboard Antrean
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Services List (Sesuai Identitas) -->
+            <div class="lg:col-span-5 space-y-3.5">
+                <div class="neu-inset p-4 sm:p-5 border-l-2 border-l-[#FF6B00]">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-[#FF6B00]">
+                        SERVICE SEMUA TYPE HP
+                    </div>
+                    <div class="text-sm font-semibold text-white mt-1">Hardware &amp; Software</div>
+                    <p class="text-xs text-[#9AA3B2] mt-1">Android &amp; iPhone, flashing, bypass akun, perbaikan jalur mesin.</p>
+                </div>
+                
+                <div class="neu-inset p-4 sm:p-5 border-l-2 border-l-[#FF6B00]">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-[#FF6B00]">
+                        REPARASI PROFESIONAL
+                    </div>
+                    <div class="text-sm font-semibold text-white mt-1">LCD, Baterai, Konektor</div>
+                    <p class="text-xs text-[#9AA3B2] mt-1">Pemasangan presisi dengan lem &amp; seal rapi agar tidak mudah lepas.</p>
+                </div>
+                
+                <div class="neu-inset p-4 sm:p-5 border-l-2 border-l-[#FF6B00]">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-[#FF6B00]">
+                        CEPAT &amp; BERGARANSI
+                    </div>
+                    <div class="text-sm font-semibold text-white mt-1">Hanya Menggunakan Part Berkualitas</div>
+                    <p class="text-xs text-[#9AA3B2] mt-1">Kesepakatan harga &amp; estimasi jelas sebelum pengerjaan dimulai.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Layanan Bahasa Awam -->
+    <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Layanan &amp; Kemampuan Teknisi</h2>
+                <p class="text-sm text-[#9AA3B2]">Dijelaskan dengan bahasa sederhana agar mudah dipahami semua pelanggan.</p>
+            </div>
+            <span class="neu-card-sm px-3.5 py-1.5 text-xs font-bold text-[#FF8524] self-start sm:self-auto">
+                Harga Fleksibel (Sesuai Kerusakan)
+            </span>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="neu-card p-6 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-[#FF6B00]/15 border border-[#FF6B00]/40 text-[#FF8524] flex items-center justify-center font-black">01</div>
+                <h3 class="text-lg font-extrabold text-white">Ganti LCD</h3>
+                <p class="text-sm text-[#9AA3B2] leading-relaxed">
+                    Layar pecah, bergaris, blank hitam, atau sentuhan tidak merespons. Tersedia opsi sparepart sesuai budget.
+                </p>
+            </div>
+            
+            <div class="neu-card p-6 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-[#FF6B00]/15 border border-[#FF6B00]/40 text-[#FF8524] flex items-center justify-center font-black">02</div>
+                <h3 class="text-lg font-extrabold text-white">Baterai Drop</h3>
+                <p class="text-sm text-[#9AA3B2] leading-relaxed">
+                    HP cepat habis, mati sendiri saat dipakai kamera, atau baterai menggembung mendorong casing belakang.
+                </p>
+            </div>
+            
+            <div class="neu-card p-6 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-[#FF6B00]/15 border border-[#FF6B00]/40 text-[#FF8524] flex items-center justify-center font-black">03</div>
+                <h3 class="text-lg font-extrabold text-white">Mati Total</h3>
+                <p class="text-sm text-[#9AA3B2] leading-relaxed">
+                    HP tidak menyala sama sekali saat ditekan tombol power maupun saat dicolok charger. Dilakukan pengecekan arus dulu.
+                </p>
+            </div>
+            
+            <div class="neu-card p-6 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-[#FF6B00]/15 border border-[#FF6B00]/40 text-[#FF8524] flex items-center justify-center font-black">04</div>
+                <h3 class="text-lg font-extrabold text-white">Perbaikan Software</h3>
+                <p class="text-sm text-[#9AA3B2] leading-relaxed">
+                    Bootloop (mentok logo), lemot parah, error sistem setelah update, atau lupa kunci layar sesuai ketentuan.
+                </p>
+            </div>
+            
+            <div class="neu-card p-6 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-[#FF6B00]/15 border border-[#FF6B00]/40 text-[#FF8524] flex items-center justify-center font-black">05</div>
+                <h3 class="text-lg font-extrabold text-white">Konektor Charger Rusak</h3>
+                <p class="text-sm text-[#9AA3B2] leading-relaxed">
+                    Kabel longgar, pengisian putus-nyambung, tidak fast charging, atau lubang cas kotor/berkarat.
+                </p>
+            </div>
+            
+            <div class="neu-card p-6 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-[#FF6B00]/15 border border-[#FF6B00]/40 text-[#FF8524] flex items-center justify-center font-black">06</div>
+                <h3 class="text-lg font-extrabold text-white">Masuk Air</h3>
+                <p class="text-sm text-[#9AA3B2] leading-relaxed">
+                    HP tercebur air, kehujanan, atau terkena tumpahan cairan. Segera matikan daya &amp; bawa ke toko untuk pembersihan.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Kalkulator Estimasi Biaya Fleksibel -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 neu-card p-6 sm:p-8 space-y-5">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white">Kalkulator Estimasi Biaya Fleksibel</h2>
+                <p class="text-sm text-[#9AA3B2] mt-1">
+                    Gambaran awal saja — biaya final dikonfirmasi langsung atau via WhatsApp setelah pengecekan teknisi.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="estBrand" class="block text-xs font-bold uppercase tracking-wider text-[#9AA3B2] mb-1.5">
+                        Merek HP
+                    </label>
+                    <select id="estBrand" class="neu-input text-sm font-semibold">
+                        <option value="samsung">Samsung</option>
+                        <option value="xiaomi">Xiaomi / Redmi / POCO</option>
+                        <option value="oppo">OPPO / Vivo / Realme</option>
+                        <option value="iphone">iPhone</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="estModel" class="block text-xs font-bold uppercase tracking-wider text-[#9AA3B2] mb-1.5">
+                        Tipe / Kelas HP
+                    </label>
+                    <select id="estModel" class="neu-input text-sm font-semibold">
+                        <option value="1">Entry / Seri Hemat</option>
+                        <option value="1.35" selected>Mid-Range / Seri Menengah</option>
+                        <option value="2.1">Flagship / Seri Tinggi</option>
+                    </select>
+                </div>
+                
+                <div class="sm:col-span-2">
+                    <label for="estDamage" class="block text-xs font-bold uppercase tracking-wider text-[#9AA3B2] mb-1.5">
+                        Jenis Kerusakan
+                    </label>
+                    <select id="estDamage" class="neu-input text-sm font-semibold">
+                        <option value="lcd">Ganti LCD</option>
+                        <option value="battery">Baterai Drop</option>
+                        <option value="dead">Mati Total (Cek &amp; Perbaikan)</option>
+                        <option value="software">Perbaikan Software</option>
+                        <option value="connector">Konektor Charger Rusak</option>
+                        <option value="water">Masuk Air (Cleaning &amp; Recovery)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="neu-inset p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#9AA3B2]">Perkiraan Range Biaya</div>
+                    <div id="estResult" class="text-2xl sm:text-3xl font-black text-[#FF6B00] mt-0.5">Rp 180.000 – Rp 290.000</div>
+                    <p id="estNote" class="text-xs text-[#9AA3B2] mt-1">
+                        Harga fleksibel: tidak mengikat sebelum pengecekan fisik oleh teknisi ZAF CELL.
+                    </p>
+                </div>
+                <a
+                id="estWaBtn"
+                href="https://wa.me/6281330007300"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="neu-orange-btn px-4 py-2.5 text-xs sm:text-sm font-bold text-center shrink-0"
+                >
+                Tanyakan via WA
+            </a>
+        </div>
+    </div>
+    
+    <!-- Kontak & Lokasi (Bojonegoro) -->
+    <div class="lg:col-span-5 neu-card p-6 sm:p-8 space-y-5">
+        <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Kontak &amp; Lokasi Toko</h2>
+            <p class="text-sm text-[#9AA3B2] mt-1">ZAF CELL — Bojonegoro, Jawa Timur</p>
+        </div>
+        
+        <div class="space-y-3 text-sm">
+            <div class="neu-inset p-3.5 flex items-center justify-between">
+                <span class="font-semibold text-[#9AA3B2]">WhatsApp Resmi</span>
+                <span class="font-extrabold text-[#FF8524]">+6281330007300</span>
+            </div>
+            <div class="neu-inset p-3.5 flex items-center justify-between">
+                <span class="font-semibold text-[#9AA3B2]">Jam Operasional</span>
+                <span class="font-extrabold text-white">08.30 – 21.00 WIB</span>
+            </div>
+        </div>
+        
+        <div class="rounded-2xl overflow-hidden border border-[#FF6B00]/30 shadow-inner">
+            <iframe
+            title="Peta Lokasi ZAF CELL Bojonegoro"
+            class="w-full h-52 border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=111.8600%2C-7.1750%2C111.9150%2C-7.1350&amp;layer=mapnik&amp;marker=-7.1502%2C111.8817"
+            ></iframe>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ==================== TAB 2: DASHBOARD ANTREAN PUBLIK ==================== -->
+<section id="tab-queue" class="tab-panel space-y-6">
+    <div class="neu-card p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF6B00]">Dashboard Antrean Publik</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Cek Status Servis HP</h2>
+                <p class="text-sm text-[#9AA3B2] mt-1">
+                    Masukkan <strong class="text-white">NAMA</strong> saja untuk melihat status antrean. Privasi terjaga: nomor WhatsApp/HP pribadi tidak ditampilkan.
+                </p>
+            </div>
+            <div class="neu-inset px-4 py-2.5 text-xs font-bold text-[#FF8524] shrink-0">
+                Privasi Aktif • Tanpa No. HP
+            </div>
+        </div>
+        
+        <div class="flex flex-col sm:flex-row gap-3">
+            <input
+            id="queueSearchInput"
+            type="text"
+            placeholder="Ketik nama pelanggan (contoh: Budi, Sari, Rina)..."
+            class="neu-input text-sm sm:text-base font-medium flex-1"
+            autocomplete="off"
+            />
+            <button
+            id="queueClearBtn"
+            type="button"
+            class="neu-btn px-5 py-3 text-sm font-bold text-white shrink-0"
+            >
+            Reset Pencarian
+        </button>
+    </div>
+    
+    <!-- Summary Counters -->
+    <div id="queueStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-1"></div>
+</div>
+
+<!-- Results List -->
+<div id="queueResults" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+</section>
+
+<!-- ==================== TAB 3: HALAMAN LOGIN ADMIN (TERPISAH) ==================== -->
+<section id="tab-login" class="tab-panel space-y-6">
+    <div id="adminLoginBox" class="max-w-md mx-auto neu-card p-6 sm:p-8 space-y-5">
+        <div class="text-center space-y-2">
+            <img
+            src="image_19e857.webp"
+            alt="Logo ZAF CELL Admin"
+            class="h-16 w-auto rounded-xl object-contain bg-white/95 px-2.5 py-1 mx-auto shadow-[0_0_18px_rgba(255,107,0,0.35)]"
+            onerror="this.style.display='none'"
+            />
+            <h2 class="text-2xl font-extrabold text-white">Login Admin ZAF CELL</h2>
+            <p class="text-xs sm:text-sm text-[#9AA3B2]">Masuk untuk mengakses halaman pengisian jadwal &amp; antrean servis.</p>
+        </div>
+        
+        <form id="adminLoginForm" class="space-y-4">
+            <div>
+                <label for="loginEmail" class="block text-xs font-bold uppercase tracking-wider text-[#9AA3B2] mb-1.5">
+                    Email Admin
+                </label>
+                <input
+                id="loginEmail"
+                type="email"
+                required
+                placeholder="Masukkan email admin"
+                class="neu-input text-sm"
+                />
+            </div>
+            
+            <div>
+                <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-[#9AA3B2] mb-1.5">
+                    Password
+                </label>
+                <input
+                id="loginPassword"
+                type="password"
+                required
+                placeholder="Masukkan password"
+                class="neu-input text-sm"
+                />
+            </div>
+            
+            <button type="submit" class="neu-orange-btn w-full py-3 text-sm font-bold">
+                Masuk ke Kelola Jadwal
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- ==================== TAB 4: HALAMAN PENGISIAN JADWAL (ADMIN ONLY) ==================== -->
+<section id="tab-admin" class="tab-panel space-y-6">
+    <div id="adminWorkspace" class="space-y-6">
+        <div class="flex justify-end">
+            <button id="logoutBtn" type="button" class="neu-orange-btn px-4 py-2.5 text-xs font-bold">
+                Keluar
+            </button>
+        </div>
+        
+        <!-- Form Tambah / Edit Servis -->
+        <div class="neu-card p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="formTitle" class="text-lg font-extrabold text-white">Tambah Jadwal Servis Baru</h3>
+                <button id="cancelEditBtn" type="button" class="hidden text-xs font-bold text-[#FF8524] hover:underline">
+                    Batal Edit
+                </button>
+            </div>
+            
+            <form id="serviceForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <input type="hidden" id="editId" />
+                
+                <div>
+                    <label for="svcName" class="block text-xs font-bold text-[#5A5F6A] mb-1">Nama Klien</label>
+                    <input id="svcName" type="text" required placeholder="Contoh: Budi Santoso" class="neu-input text-sm" />
+                </div>
+                
+                <div>
+                    <label for="svcWa" class="block text-xs font-bold text-[#5A5F6A] mb-1">No. WA (Internal Admin)</label>
+                    <input id="svcWa" type="text" required placeholder="0812xxxxxx" class="neu-input text-sm" />
+                </div>
+                
+                <div>
+                    <label for="svcDevice" class="block text-xs font-bold text-[#5A5F6A] mb-1">Jenis / Tipe HP</label>
+                    <input id="svcDevice" type="text" required placeholder="Contoh: Redmi Note 12" class="neu-input text-sm" />
+                </div>
+                
+                <div>
+                    <label for="svcDamage" class="block text-xs font-bold text-[#5A5F6A] mb-1">Deskripsi Kerusakan</label>
+                    <input id="svcDamage" type="text" required placeholder="Contoh: Ganti LCD AMOLED" class="neu-input text-sm" />
+                </div>
+                
+                <div>
+                    <label for="svcDateIn" class="block text-xs font-bold text-[#5A5F6A] mb-1">Tanggal Masuk</label>
+                    <input id="svcDateIn" type="date" required class="neu-input text-sm" />
+                </div>
+                
+                <div>
+                    <label for="svcDeadline" class="block text-xs font-bold text-[#5A5F6A] mb-1">Target Selesai (Deadline)</label>
+                    <input id="svcDeadline" type="date" required class="neu-input text-sm" />
+                </div>
+                
+                <div>
+                    <label for="svcStatus" class="block text-xs font-bold text-[#5A5F6A] mb-1">Status</label>
+                    <select id="svcStatus" class="neu-input text-sm font-semibold">
+                        <option value="Antrean">Antrean</option>
+                        <option value="Dikerjakan">Dikerjakan</option>
+                        <option value="Menunggu Sparepart">Menunggu Sparepart</option>
+                        <option value="Selesai">Selesai</option>
+                    </select>
+                </div>
+                
+                <div class="sm:col-span-2 flex items-end">
+                    <button type="submit" class="neu-orange-btn w-full py-3 text-sm font-bold">
+                        Simpan Jadwal Servis
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Tabel Antrean Internal -->
+        <div class="neu-card p-5 sm:p-6 space-y-4">
+            <h3 class="text-lg font-extrabold text-white">Daftar Antrean Aktif</h3>
+            <div class="table-wrap overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[820px]">
+                    <thead>
+                        <tr class="border-b border-white/10 text-[11px] font-extrabold uppercase tracking-wider text-[#9AA3B2]">
+                            <th class="py-3 px-3">Klien &amp; WA</th>
+                            <th class="py-3 px-3">Tipe HP</th>
+                            <th class="py-3 px-3">Kerusakan</th>
+                            <th class="py-3 px-3">Masuk</th>
+                            <th class="py-3 px-3">Deadline</th>
+                            <th class="py-3 px-3">Status</th>
+                            <th class="py-3 px-3 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody" class="divide-y divide-white/10 text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Modal Perpanjangan Deadline (Extend) -->
+<div id="extendModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4">
+    <div class="neu-card w-full max-w-md p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+            <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#FF6B00]">Extend Deadline</span>
+                <h3 class="text-xl font-extrabold text-white">Perpanjang Target Selesai</h3>
+                <p id="extendSubtitle" class="text-xs text-[#9AA3B2] mt-0.5"></p>
+            </div>
+            <button id="closeExtendModal" type="button" class="neu-btn w-9 h-9 font-bold text-white">✕</button>
+        </div>
+        
+        <form id="extendForm" class="space-y-4">
+            <input type="hidden" id="extendId" />
+            
+            <div>
+                <label for="extendDate" class="block text-xs font-bold text-[#9AA3B2] mb-1">Tanggal Jadi (Deadline Baru)</label>
+                <input id="extendDate" type="date" required class="neu-input text-sm" />
+            </div>
+            
+            <div>
+                <label for="extendReason" class="block text-xs font-bold text-[#9AA3B2] mb-1">Alasan Perpanjangan</label>
+                <textarea
+                id="extendReason"
+                rows="3"
+                required
+                placeholder="Contoh: Komponen LCD belum ada, masih dalam pengiriman dari supplier"
+                class="neu-input text-sm"
+                ></textarea>
+            </div>
+            
+            <div class="neu-inset p-3 text-xs text-[#9AA3B2]">
+                Status otomatis berubah menjadi <strong class="text-[#FF8524]">Menunggu Sparepart</strong>.
+            </div>
+            
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+                <button type="button" id="cancelExtendBtn" class="neu-btn px-4 py-2.5 text-xs font-bold text-white">
+                    Batal
+                </button>
+                <button type="submit" class="neu-btn px-4 py-2.5 text-xs font-bold text-[#FF8524]">
+                    Simpan Saja
+                </button>
+                <button type="button" id="sendExtendWaBtn" class="neu-orange-btn px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5">
+                    <span>Kirim Pesan ke WA</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-white/10 text-xs text-[#9AA3B2] flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div><strong class="text-white">ZAF CELL</strong> — Service Handphone (Professional &amp; Fast)</div>
+    <div>WA Resmi: <strong class="text-[#FF8524]">+6281330007300</strong> • Privasi Antrean Terjaga</div>
+</footer>
+
+<script>
+    const STORAGE_KEY = 'zaf_cell_services_v2';
+    const AUTH_KEY = 'zaf_cell_admin_auth_v1';
+    const WA_NUMBER = '6281330007300';
+    
+    const DEFAULT_SERVICES = [
+    {
+        id: 'ZAF-101',
+        name: "Nabilah Adhwa' Fauziyah",
+        wa: '085850132214',
+        device: 'POCO X3 NFC',
+        damage: 'Ganti LCD',
+        dateIn: '2026-12-28',
+        deadline: '2026-12-30',
+        status: 'Dikerjakan',
+        extendReason: ''
+    }
+    ];
+    
+    function loadServices() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SERVICES));
+                return [...DEFAULT_SERVICES];
+            }
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [...DEFAULT_SERVICES];
+        } catch {
+            return [...DEFAULT_SERVICES];
+        }
+    }
+    
+    function saveServices(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+    
+    let services = loadServices();
+    let isAdminLoggedIn = sessionStorage.getItem(AUTH_KEY) === 'true';
+    
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        const colorCls =
+        type === 'error'
+        ? 'bg-red-950/95 border-red-500/60 text-red-100'
+        : 'bg-[#11141C]/95 border-[#FF6B00]/60 text-white';
+        toast.className = `pointer-events-auto neu-card-sm px-4 py-3 text-xs sm:text-sm font-semibold border ${colorCls}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.remove();
+        }, 3200);
+    }
+    
+    function switchTab(tabName) {
+        // Proteksi halaman Kelola Jadwal: wajib login terlebih dahulu
+        if (tabName === 'admin' && !isAdminLoggedIn) {
+            tabName = 'login';
+        }
+        // Jika sudah login dan membuka tab login, arahkan ke halaman jadwal
+        if (tabName === 'login' && isAdminLoggedIn) {
+            tabName = 'admin';
+        }
+        
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+            panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+        });
+        if (tabName === 'queue') renderQueueDashboard();
+        if (tabName === 'admin') renderAdminTable();
+    }
+    
+    function saveAndBuildExtendMessage(openWa = false) {
+        const id = document.getElementById('extendId').value;
+        const newDate = document.getElementById('extendDate').value;
+        const reason = document.getElementById('extendReason').value.trim();
+        
+        if (!newDate || !reason) {
+            showToast('Isi tanggal jadi baru dan alasan perpanjangan dulu.', 'error');
+            return;
+        }
+        
+        const targetItem = services.find((item) => item.id === id);
+        
+        services = services.map((item) =>
+        item.id === id
+        ? {
+            ...item,
+            deadline: newDate,
+            status: 'Menunggu Sparepart',
+            extendReason: reason
+        }
+        : item
+        );
+        
+        saveServices(services);
+        closeExtendModal();
+        renderAdminTable();
+        renderQueueDashboard();
+        
+        if (openWa && targetItem && targetItem.wa) {
+            const waPhone = formatWaNumber(targetItem.wa);
+            const message =
+            `Halo Kak *${targetItem.name}*,\n\n` +
+            `Kami dari *ZAF CELL* menginformasikan perpanjangan waktu servis HP Anda:\n` +
+            `• ID Antrean: *${targetItem.id}*\n` +
+            `• Perangkat: *${targetItem.device}*\n` +
+            `• Status: *Menunggu Sparepart*\n` +
+            `• Estimasi Jadi Baru: *${newDate}*\n` +
+            `• Alasan: ${reason}\n\n` +
+            `Terima kasih atas pengertiannya. Jika ada pertanyaan, silakan balas pesan ini.`;
+            
+            const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast(`Jadwal ${id} disimpan & membuka WhatsApp ${targetItem.name}.`);
+        } else {
+            showToast(`Deadline ${id} berhasil diperpanjang.`);
+        }
+    }
+    
+    document.getElementById('extendForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveAndBuildExtendMessage(false);
+    });
+    
+    document.getElementById('sendExtendWaBtn').addEventListener('click', () => {
+        saveAndBuildExtendMessage(true);
+    });
+    
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    
+    // Estimator Logic
+    const BASE_PRICES = {
+        lcd: [160000, 320000],
+        battery: [90000, 180000],
+        dead: [100000, 260000],
+        software: [65000, 150000],
+        connector: [85000, 175000],
+        water: [95000, 220000]
+    };
+    
+    function formatRupiah(num) {
+        return 'Rp ' + Math.round(num / 5000) * 5000 > 0
+        ? 'Rp ' + (Math.round((num * 1) / 5000) * 5000).toLocaleString('id-ID')
+        : 'Rp 0';
+    }
+    
+    function updateEstimator() {
+        const brand = document.getElementById('estBrand').value;
+        const mult = parseFloat(document.getElementById('estModel').value) || 1;
+        const damage = document.getElementById('estDamage').value;
+        const [minBase, maxBase] = BASE_PRICES[damage] || [100000, 200000];
+        
+        const brandFactor = brand === 'iphone' ? 1.45 : brand === 'samsung' ? 1.15 : 1;
+        const low = Math.round((minBase * mult * brandFactor) / 5000) * 5000;
+        const high = Math.round((maxBase * mult * brandFactor) / 5000) * 5000;
+        
+        document.getElementById('estResult').textContent =
+        `Rp ${low.toLocaleString('id-ID')} – Rp ${high.toLocaleString('id-ID')}`;
+        
+        const labelText = document.getElementById('estDamage').selectedOptions[0].text;
+        const brandText = document.getElementById('estBrand').selectedOptions[0].text;
+        const waMsg = encodeURIComponent(
+        `Halo ZAF CELL, saya ingin tanya estimasi ${labelText} untuk ${brandText} (perkiraan Rp ${low.toLocaleString('id-ID')} - ${high.toLocaleString('id-ID')}).`
+        );
+        document.getElementById('estWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${waMsg}`;
+    }
+    
+    ['estBrand', 'estModel', 'estDamage'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', updateEstimator);
+    });
+    updateEstimator();
+    
+    // Status Badge Helper
+    function statusBadge(status) {
+        const map = {
+            'Antrean': 'bg-white/10 text-zinc-200 border border-white/15',
+            'Dikerjakan': 'bg-[#FF6B00]/20 text-[#FF9342] border border-[#FF6B00]/45',
+            'Menunggu Sparepart': 'bg-amber-500/20 text-amber-200 border border-amber-400/45',
+            'Selesai': 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/45'
+        };
+        const cls = map[status] || 'bg-white/10 text-zinc-200';
+        return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold ${cls}">${status}</span>`;
+    }
+    
+    // Public Queue Dashboard (NO phone numbers exposed)
+    function renderQueueDashboard() {
+        const query = document.getElementById('queueSearchInput').value.trim().toLowerCase();
+        const statsEl = document.getElementById('queueStats');
+        const resultsEl = document.getElementById('queueResults');
+        
+        const counts = {
+            total: services.length,
+            work: services.filter((s) => s.status === 'Dikerjakan').length,
+            part: services.filter((s) => s.status === 'Menunggu Sparepart').length,
+            done: services.filter((s) => s.status === 'Selesai').length
+        };
+        
+        statsEl.innerHTML = `
+        <div class="neu-inset p-3.5">
+          <div class="text-[11px] font-bold text-[#9AA3B2]">Total Antrean</div>
+          <div class="text-xl font-black text-white">${counts.total}</div>
+        </div>
+        <div class="neu-inset p-3.5">
+          <div class="text-[11px] font-bold text-[#9AA3B2]">Dikerjakan</div>
+          <div class="text-xl font-black text-[#FF6B00]">${counts.work}</div>
+        </div>
+        <div class="neu-inset p-3.5">
+          <div class="text-[11px] font-bold text-[#9AA3B2]">Menunggu Sparepart</div>
+          <div class="text-xl font-black text-amber-300">${counts.part}</div>
+        </div>
+        <div class="neu-inset p-3.5">
+          <div class="text-[11px] font-bold text-[#9AA3B2]">Selesai</div>
+          <div class="text-xl font-black text-emerald-300">${counts.done}</div>
+        </div>
+      `;
+        
+        const filtered = query
+        ? services.filter((item) => item.name.toLowerCase().includes(query))
+        : services;
+        
+        if (filtered.length === 0) {
+            resultsEl.innerHTML = `
+          <div class="md:col-span-2 neu-card p-8 text-center space-y-2">
+            <div class="text-lg font-extrabold text-white">Data antrean tidak ditemukan</div>
+            <p class="text-sm text-[#9AA3B2]">Pastikan ejaan nama sesuai saat pendaftaran di ZAF CELL.</p>
+          </div>
+        `;
+            return;
+        }
+        
+        resultsEl.innerHTML = filtered
+        .map(
+        (item) => `
+          <div class="neu-card p-5 sm:p-6 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-extrabold text-[#FF6B00]">ID ${item.id}</div>
+                <h3 class="text-lg font-extrabold text-white">${escapeHtml(item.name)}</h3>
+                <p class="text-sm font-semibold text-[#9AA3B2]">${escapeHtml(item.device)}</p>
+              </div>
+              ${statusBadge(item.status)}
+            </div>
+
+            <div class="neu-inset p-3.5 text-sm text-white">
+              <span class="text-xs font-bold text-[#9AA3B2] block">Kerusakan</span>
+              ${escapeHtml(item.damage)}
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <span class="text-[#9AA3B2] block">Tanggal Masuk</span>
+                <strong class="text-white">${item.dateIn}</strong>
+              </div>
+              <div>
+                <span class="text-[#9AA3B2] block">Target Selesai</span>
+                <strong class="text-[#FF8524]">${item.deadline}</strong>
+              </div>
+            </div>
+
+            ${
+        item.extendReason
+        ? `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/35 text-xs text-amber-200">
+                    <strong>Catatan Extend:</strong> ${escapeHtml(item.extendReason)}
+                   </div>`
+            : ''
+            }
+          </div>
+        `
+            )
+            .join('');
+        }
+        
+        document.getElementById('queueSearchInput').addEventListener('input', renderQueueDashboard);
+        document.getElementById('queueClearBtn').addEventListener('click', () => {
+            document.getElementById('queueSearchInput').value = '';
+            renderQueueDashboard();
+        });
+        
+        // Admin Auth & Workspace
+        function syncAdminView() {
+            const navLoginBtn = document.getElementById('navLoginBtn');
+            const navAdminBtn = document.getElementById('navAdminBtn');
+            if (isAdminLoggedIn) {
+                navLoginBtn.classList.add('hidden');
+                navAdminBtn.classList.remove('hidden');
+                renderAdminTable();
+            } else {
+                navLoginBtn.classList.remove('hidden');
+                navAdminBtn.classList.add('hidden');
+            }
+        }
+        
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            
+            const validAdmins = [
+            { email: 'zafcell@gmail.com', pass: 'ZAF110701' },
+            { email: 'nailahfauziyah0708@gmail.com', pass: 'fungalspore' }
+            ];
+            
+            const isAuthorized = validAdmins.some(
+            (admin) => admin.email === email && admin.pass === password
+            );
+            
+            if (isAuthorized) {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem(AUTH_KEY, 'true');
+                showToast('Login admin ZAF CELL berhasil.');
+                syncAdminView();
+                switchTab('admin');
+            } else {
+                showToast('Email atau password admin salah.', 'error');
+            }
+        });
+        
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem(AUTH_KEY);
+            document.getElementById('adminLoginForm').reset();
+            showToast('Anda telah keluar dari panel admin.');
+            syncAdminView();
+            switchTab('login');
+        });
+        
+        // CRUD Form
+        const serviceForm = document.getElementById('serviceForm');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        
+        function resetServiceForm() {
+            serviceForm.reset();
+            document.getElementById('editId').value = '';
+            document.getElementById('formTitle').textContent = 'Tambah Jadwal Servis Baru';
+            cancelEditBtn.classList.add('hidden');
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('svcDateIn').value = today;
+        }
+        
+        cancelEditBtn.addEventListener('click', resetServiceForm);
+        
+        serviceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('editId').value;
+            const payload = {
+                name: document.getElementById('svcName').value.trim(),
+                wa: document.getElementById('svcWa').value.trim(),
+                device: document.getElementById('svcDevice').value.trim(),
+                damage: document.getElementById('svcDamage').value.trim(),
+                dateIn: document.getElementById('svcDateIn').value,
+                deadline: document.getElementById('svcDeadline').value,
+                status: document.getElementById('svcStatus').value
+            };
+            
+            if (editId) {
+                services = services.map((item) => (item.id === editId ? { ...item, ...payload } : item));
+                showToast(`Jadwal ${editId} diperbarui.`);
+            } else {
+                const nextNum = 101 + services.length + Math.floor(Math.random() * 80);
+                services.unshift({
+                    id: `ZAF-${nextNum}`,
+                    ...payload,
+                    extendReason: ''
+                });
+                showToast('Jadwal servis baru ditambahkan.');
+            }
+            
+            saveServices(services);
+            resetServiceForm();
+            renderAdminTable();
+            renderQueueDashboard();
+        });
+        
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = services
+            .map(
+            (item) => `
+          <tr class="hover:bg-white/5 transition">
+            <td class="py-3 px-3">
+              <div class="font-bold text-white">${escapeHtml(item.name)}</div>
+              <div class="text-xs text-[#9AA3B2]">${escapeHtml(item.wa)}</div>
+            </td>
+            <td class="py-3 px-3 font-semibold text-white">${escapeHtml(item.device)}</td>
+            <td class="py-3 px-3 text-xs text-[#9AA3B2] max-w-[200px]">
+              <div>${escapeHtml(item.damage)}</div>
+              ${
+            item.extendReason
+            ? `<div class="text-[11px] text-amber-300 font-semibold mt-0.5">Extend: ${escapeHtml(item.extendReason)}</div>`
+            : ''
+            }
+            </td>
+            <td class="py-3 px-3 text-xs font-medium text-zinc-300">${item.dateIn}</td>
+            <td class="py-3 px-3 text-xs font-bold text-[#FF8524]">${item.deadline}</td>
+            <td class="py-3 px-3">${statusBadge(item.status)}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
+              <button
+                type="button"
+                onclick="openExtendModal('${item.id}')"
+                class="neu-orange-btn px-2.5 py-1.5 text-[11px] font-bold"
+              >
+                Extend
+              </button>
+              <button
+                type="button"
+                onclick="editService('${item.id}')"
+                class="neu-btn px-2.5 py-1.5 text-[11px] font-bold text-white"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                onclick="deleteService('${item.id}')"
+                class="neu-btn px-2.5 py-1.5 text-[11px] font-bold text-red-400"
+              >
+                Hapus
+              </button>
+            </td>
+          </tr>
+        `
+            )
+            .join('');
+        }
+        
+        function editService(id) {
+            const item = services.find((s) => s.id === id);
+            if (!item) return;
+            document.getElementById('editId').value = item.id;
+            document.getElementById('svcName').value = item.name;
+            document.getElementById('svcWa').value = item.wa;
+            document.getElementById('svcDevice').value = item.device;
+            document.getElementById('svcDamage').value = item.damage;
+            document.getElementById('svcDateIn').value = item.dateIn;
+            document.getElementById('svcDeadline').value = item.deadline;
+            document.getElementById('svcStatus').value = item.status;
+            document.getElementById('formTitle').textContent = `Edit Jadwal (${item.id})`;
+            cancelEditBtn.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function deleteService(id) {
+            services = services.filter((s) => s.id !== id);
+            saveServices(services);
+            renderAdminTable();
+            renderQueueDashboard();
+            showToast(`Antrean ${id} dihapus.`);
+        }
+        
+        // Extend Modal Logic
+        const extendModal = document.getElementById('extendModal');
+        
+        function openExtendModal(id) {
+            const item = services.find((s) => s.id === id);
+            if (!item) return;
+            document.getElementById('extendId').value = item.id;
+            document.getElementById('extendSubtitle').textContent = `${item.name} • ${item.device} (${item.id})`;
+            document.getElementById('extendDate').value = item.deadline;
+            document.getElementById('extendReason').value = item.extendReason || '';
+            extendModal.classList.remove('hidden');
+            extendModal.classList.add('flex');
+        }
+        
+        function closeExtendModal() {
+            extendModal.classList.add('hidden');
+            extendModal.classList.remove('flex');
+        }
+        
+        document.getElementById('closeExtendModal').addEventListener('click', closeExtendModal);
+        document.getElementById('cancelExtendBtn').addEventListener('click', closeExtendModal);
+        
+        // Helper: Normalisasi nomor WA Indonesia (08... -> 628...)
+        function formatWaNumber(raw) {
+            const digits = String(raw || '').replace(/\D/g, '');
+            if (digits.startsWith('0')) return '62' + digits.slice(1);
+            if (digits.startsWith('62')) return digits;
+            return '62' + digits;
+        }
+        
+        function escapeHtml(str) {
+            return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+        
+        // Initial Render
+        resetServiceForm();
+        renderQueueDashboard();
+        syncAdminView();
+    </script>
+</body>
+</html>
